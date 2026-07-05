@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "CheapestFlightsWithinKStops",
+            "request": "launch",
+            "mainClass": "com.dsa.practice.graph.CheapestFlightsWithinKStops",
+            "projectName": "practice"
+        },
+        {
+            "type": "java",
             "name": "SwimInRisingWater",
             "request": "launch",
             "mainClass": "com.dsa.practice.graph.SwimInRisingWater",

@@ -6,6 +6,27 @@
     "configurations": [
         {
             "type": "java",
+            "name": "SwimInRisingWater",
+            "request": "launch",
+            "mainClass": "com.dsa.practice.graph.SwimInRisingWater",
+            "projectName": "practice"
+        },
+        {
+            "type": "java",
+            "name": "MinCosttoConnectAllPoints",
+            "request": "launch",
+            "mainClass": "com.dsa.practice.graph.MinCosttoConnectAllPoints",
+            "projectName": "practice"
+        },
+        {
+            "type": "java",
+            "name": "NetworkDelayTime",
+            "request": "launch",
+            "mainClass": "com.dsa.practice.graph.NetworkDelayTime",
+            "projectName": "practice"
+        },
+        {
+            "type": "java",
             "name": "ReconstructItinerary",
             "request": "launch",
             "mainClass": "com.dsa.practice.graph.ReconstructItinerary",

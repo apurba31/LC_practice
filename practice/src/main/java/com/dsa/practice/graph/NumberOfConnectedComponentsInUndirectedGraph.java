@@ -18,7 +18,6 @@ public class NumberOfConnectedComponentsInUndirectedGraph {
      * components in an undirected graph. We can use a parent array to keep track of the parent of each node. We can use a rank array to keep track of the rank of each node. We can iterate through the edges and for each edge we can union the two nodes. Finally we can iterate through the parent array and count the number of unique parents which will give us the number of connected components in the graph.
      * Time Complexity: O(E * α(N)), where E is the number of edges and
      * α(N) is the inverse Ackermann function.
-     * Space Complexity: O(N), where N is the number of nodes in the graph.
      * 
      */
     public int countComponents(int n, int[][] edges){

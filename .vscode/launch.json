@@ -6,6 +6,42 @@
     "configurations": [
         {
             "type": "java",
+            "name": "PermutationInString",
+            "request": "launch",
+            "mainClass": "com.dsa.practice.arrays.PermutationInString",
+            "projectName": "practice"
+        },
+        {
+            "type": "java",
+            "name": "ValidSudoku",
+            "request": "launch",
+            "mainClass": "com.dsa.practice.arrays.ValidSudoku",
+            "projectName": "practice"
+        },
+        {
+            "type": "java",
+            "name": "EncodeDecodeStrings",
+            "request": "launch",
+            "mainClass": "com.dsa.practice.arrays.EncodeDecodeStrings",
+            "projectName": "practice"
+        },
+        {
+            "type": "java",
+            "name": "LongestSubStringWithoutRepeatingCharacters",
+            "request": "launch",
+            "mainClass": "com.dsa.practice.arrays.LongestSubStringWithoutRepeatingCharacters",
+            "projectName": "practice"
+        },
+        {
+            "type": "java",
+            "name": "PracticeApplication",
+            "request": "launch",
+            "mainClass": "com.dsa.practice.PracticeApplication",
+            "projectName": "practice",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
             "name": "CheapestFlightsWithinKStops",
             "request": "launch",
             "mainClass": "com.dsa.practice.graph.CheapestFlightsWithinKStops",

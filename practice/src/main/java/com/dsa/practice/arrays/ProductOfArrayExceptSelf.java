@@ -28,12 +28,29 @@ class ProductOfArrayExceptSelf {
             post *= nums[i]; // Update post to include current element
         }
         return result;
-    } 
+    }
+
+    static public int[] prefixProduct(int[] a){
+        int n = a.length;
+        int[] res = new int[n];
+        res[0] = 1;
+        for(int i = 1; i < n; i++){
+            res[i] = res[i - 1] * a[i - 1];
+        }
+        int suffix = 1;
+        for(int i = n - 1; i >= 0; i--){
+            res[i] *= suffix;
+            suffix *= a[i];
+        }
+        return res;
+    }
 
     public static void main(String[] args) {
         ProductOfArrayExceptSelf poa = new ProductOfArrayExceptSelf();
         int[] nums = {1, 2, 3, 4};
         int[] result = poa.productExceptSelf(nums);
         System.out.println("Product of Array Except Self: " + java.util.Arrays.toString(result));
+        int[] prefixResult = prefixProduct(nums);
+        System.out.println("Prefix Product of Array Except Self: " + java.util.Arrays.toString(prefixResult));
     }
 }

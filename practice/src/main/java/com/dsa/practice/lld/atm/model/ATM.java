@@ -1,18 +1,31 @@
 package com.dsa.practice.lld.atm.model;
 
+import com.dsa.practice.lld.atm.enums.ATMStatus;
+
 public class ATM {
 
     private int twoThousandCount;
     private int fiveHundredCount;
     private int oneHundredCount;
 
-    public ATM() {
-    }
+    private final String id;
+    private ATMStatus status;
 
-    public ATM(int twoThousandCount, int fiveHundredCount, int oneHundredCount) {
+
+    public ATM(String id, int twoThousandCount, int fiveHundredCount, int oneHundredCount) {
+        this.id = id;
         this.twoThousandCount = twoThousandCount;
         this.fiveHundredCount = fiveHundredCount;
         this.oneHundredCount = oneHundredCount;
+        this.status = ATMStatus.IDLE;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public ATMStatus getStatus() {
+        return status;
     }
 
     public int getTwoThousandCount() {
@@ -37,5 +50,9 @@ public class ATM {
 
     public void setOneHundredCount(int oneHundredCount) {
         this.oneHundredCount = oneHundredCount;
+    }
+
+    public void setStatus(ATMStatus status) {
+        this.status = status;
     }
 }

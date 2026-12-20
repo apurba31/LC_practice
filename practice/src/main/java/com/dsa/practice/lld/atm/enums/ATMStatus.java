@@ -5,5 +5,6 @@ public enum ATMStatus {
     CARD_INSERTED,
     ACTIVE,
     INACTIVE,
-    OUT_OF_SERVICE
+    OUT_OF_SERVICE,
+    ATMStatus
 }

@@ -1,5 +1,7 @@
 package com.dsa.practice.lld.atm.cor;
 
+import com.dsa.practice.lld.atm.model.ATM;
+
 public class TwoThoudsandDispenser implements CashDispenser{
 
     private CashDispenser nextDispenser;

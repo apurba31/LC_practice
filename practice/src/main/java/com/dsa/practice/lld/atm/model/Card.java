@@ -1,5 +1,5 @@
 package com.dsa.practice.lld.atm.model;
 
-public class CARD {
+public class Card {
 
 }

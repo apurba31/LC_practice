@@ -1,5 +1,5 @@
 package com.dsa.practice.lld.atm.model;
 
-public class ACCOUNT {
+public class Account {
 
 }

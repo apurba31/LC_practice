@@ -1,5 +1,7 @@
 package com.dsa.practice.lld.atm.cor;
 
+import com.dsa.practice.lld.atm.model.ATM;
+
 public class FiveHundredDispenser implements CashDispenser {
 
     private CashDispenser nextDispenser;
@@ -33,18 +35,6 @@ public class FiveHundredDispenser implements CashDispenser {
         } else if(amount > 0) {
             System.out.println("Cannot dispense the remaining amount: " + amount);
         }
-    }
-
-    @Override
-    public void canDispense(int amount) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'canDispense'");
-    }
-
-    @Override
-    public void dispense(int amount) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'dispense'");
     }
 
 }

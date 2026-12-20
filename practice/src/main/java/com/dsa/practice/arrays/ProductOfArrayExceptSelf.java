@@ -10,6 +10,8 @@ class ProductOfArrayExceptSelf {
      * In the second pass, we calculate the product of all elements to the right of each
      * index and multiply it with the corresponding value in the result array. This way, each index in the result array will contain the product of all elements
      * except the one at that index.
+     * Time Complexity: O(n) - We traverse the array twice, but this is still linear time complexity.
+     * Space Complexity: O(1) - We are using a constant amount of extra space (the result array does not count towards extra space as it is the output).
      * @param nums
      * @return
      */

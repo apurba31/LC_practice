@@ -11,7 +11,7 @@ public class ATMRepository {
     private final Map<String, ATM> atms = new HashMap<>();
 
     public void save(ATM atm) {
-        atms.put(atm.getClass().getSimpleName(), atm);
+        atms.put(atm.getId(), atm);
     }
 
     public Optional<ATM> getById(String id) {

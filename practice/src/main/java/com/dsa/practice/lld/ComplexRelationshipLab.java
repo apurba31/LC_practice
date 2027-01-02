@@ -5,6 +5,15 @@ import java.util.List;
 
 /**
  * Combines object ownership, shared references and polymorphism in an ordering system.
+ * <h2>Relationship map</h2>
+ * <ul>
+ *   <li><b>Aggregation</b> &mdash; {@link Catalog} groups independently created {@link Product} objects.</li>
+ *   <li><b>Dependency</b> &mdash; {@link Catalog#addTo} uses an {@link Order} only during the call.</li>
+ *   <li><b>Composition</b> &mdash; {@link Order} creates and owns its {@link Order.Line} objects.</li>
+ *   <li><b>Association</b> &mdash; {@link Order.Line} refers to a shared {@link Product}.</li>
+ *   <li><b>Association</b> &mdash; {@link Order} retains a {@link Customer} for shipping calculations.</li>
+ *   <li><b>Inheritance</b> &mdash; {@link RegularCustomer} and {@link PremiumCustomer} extend {@link Customer}.</li>
+ * </ul>
  * <p>A {@link Catalog} aggregates products. An {@link Order} owns its lines and
  * references a customer whose runtime type determines shipping. Each line refers
  * to a shared product while retaining the unit price at the time of addition.
@@ -40,7 +49,7 @@ public class ComplexRelationshipLab {
      */
     static class Catalog {
 
-        /** Product references in listing order. Duplicate listings are possible. */
+        /** <b>Aggregation (Catalog to Product).</b> Multiple catalogs can list the same product. */
         private final List<Product> products = new ArrayList<>();
 
         /**
@@ -60,7 +69,8 @@ public class ComplexRelationshipLab {
         }
 
         /**
-         * Checks this catalog first, then asks the order to create a line at the current price.
+         * <b>Dependency (Catalog to Order).</b> The catalog uses the supplied order without storing it.
+         * After checking availability, it asks the order to create a line at the current price.
          * @param order destination draft
          * @param product listed product instance
          * @param quantity number of units to add
@@ -84,7 +94,7 @@ public class ComplexRelationshipLab {
         abstract int shippingFee();
     }
 
-    /** Pays a flat shipping fee regardless of item count. */
+    /** <b>Inheritance.</b> RegularCustomer is a Customer that charges flat shipping. */
     static class RegularCustomer extends Customer {
         /**
          * Applies standard shipping.
@@ -96,7 +106,7 @@ public class ComplexRelationshipLab {
         }
     }
 
-    /** Receives free shipping on every order. */
+    /** <b>Inheritance.</b> PremiumCustomer is a Customer that provides free shipping. */
     static class PremiumCustomer extends Customer {
         /**
          * Waives the shipping charge.
@@ -122,7 +132,7 @@ public class ComplexRelationshipLab {
          */
         private static class Line {
 
-            /** Shared product used to identify the item. */
+            /** <b>Association (Line to Product).</b> The line keeps a reference to a shared product. */
             final Product product;
             /** Unit price copied when this line was created. */
             final int unitPrice;
@@ -141,9 +151,9 @@ public class ComplexRelationshipLab {
             }
         }
 
-        /** Lines created exclusively for this order. */
+        /** <b>Composition (Order to Line).</b> Each line belongs exclusively to the order that created it. */
         private final List<Line> lines = new ArrayList<>();
-        /** Customer whose shipping policy applies to this order. */
+        /** <b>Association (Order to Customer).</b> Several orders can refer to the same customer. */
         private final Customer customer;
         /** Whether the draft has been submitted. */
         private boolean submitted;
